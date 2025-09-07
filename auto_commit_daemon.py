@@ -1,6 +1,11 @@
 import time
 import subprocess
-import openai
+try:
+    import openai
+except ImportError:
+    import sys
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "openai"])
+    import openai
 
 class AutoCommitDaemon:
     def __init__(self, api_key, interval=60, model="gpt-4o-mini"):
