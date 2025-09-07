@@ -1,10 +1,18 @@
 import time
 import subprocess
+import sys
+import os
+
+# Automatically install requirements if not already installed
+def install_requirements():
+    req_file = os.path.join(os.path.dirname(__file__), "requirements.txt")
+    if os.path.exists(req_file):
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", req_file])
+
 try:
     import openai
 except ImportError:
-    import sys
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "openai"])
+    install_requirements()
     import openai
 
 class AutoCommitDaemon:
@@ -23,7 +31,7 @@ class AutoCommitDaemon:
         result = subprocess.run(['git', 'diff', '--cached'], capture_output=True, text=True)
         return result.stdout
 
-    def ai_commit_message(self, diff):
+    def ai_commit_message(self, diff):  
         openai.api_key = self.api_key
         prompt = f"Write a concise git commit message describing the following changes:\n{diff}"
         response = openai.chat.completions.create(
