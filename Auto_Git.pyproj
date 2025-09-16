@@ -12,6 +12,7 @@
     <OutputPath>.</OutputPath>
     <Name>Auto_Git</Name>
     <RootNamespace>Auto_Git</RootNamespace>
+    <SuppressEnvironmentCreationPrompt>True</SuppressEnvironmentCreationPrompt>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <DebugSymbols>true</DebugSymbols>
